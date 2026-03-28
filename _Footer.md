@@ -1,0 +1,1 @@
+© 2026 modiagram-latex-integration. Licensed under [GPL v3](https://www.gnu.org/licenses/gpl-3.0.html).
