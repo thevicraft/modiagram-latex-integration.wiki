@@ -2,7 +2,11 @@
 
 1. **The Environment**
 
-    `\begin{mohelper}[options] ... \end{mohelper}`
+    ```latex
+    \begin{mohelper}[options]
+        ...
+    \end{mohelper}
+    ```
     Wraps a `tikzpicture`. You can pass standard TikZ options like `[scale=0.8]`.
 
 ---
@@ -21,6 +25,21 @@
 
     **Supported Spins:** `up`, `down`, `pair` (any other value will result in an empty orbital)
 
+    ---
+
+    ```latex
+    \orbital{x}{y}{label}{spin}
+    ```
+    The `\orbital` manually draws a single orbital at the specified coordinates. For standard orbital diagrams it should not be necessary to use this macro. Only use `\degenerate`.
+
+    | Parameter | Describtion                           | Example               |
+    |-----------|---------------------------------------|-----------------------|
+    | `#1`      | **x** coordinate| `4.2`|
+    | `#2`      | **y** coordinate (Energy)| `2.0`                  |
+    | `#2`      | **Label**| `1s`|
+    | `#4`      | **Spin**| `up`, `down`, `pair` (any other value will result in an empty orbital) |
+
+
 ---
 
 3. **Connectring Orbitals**
@@ -31,17 +50,17 @@
 
     | Parameter | Describtion                           | Example               |
     |-----------|---------------------------------------|-----------------------|
-    | `#1`      | **Y-Level** (Energy) of the **left** orbital| `-2.5`|
-    | `#2`      | **Degeneration** of the **left** orbital |`3`|
-    | `#3`      | **Y-Level** (Energy) of the **right** orbital| `-2.5`|
-    | `#4`      | **Degeneration** of the **left** orbital |`3`|
+    | `#1`      | **Y-Level** (Energy) of the **left** orbital| `-5.3`|
+    | `#2`      | **Degeneration** of the **left** orbital |`2`|
+    | `#3`      | **Y-Level** (Energy) of the **right** orbital| `2.5`|
+    | `#4`      | **Degeneration** of the **right** orbital |`3`|
     | `#5`      | **Placement** of the connection line| `left` or `right` |
 
     * By specifying a side (`left` or `right`) in `#5` the connection line is drawn between either
         * |`#5`|connection type|
           |----|---------------|
-          |`left`|left atomic orbitals and molecular orbitals|
-          |`right`|molecular orbitals and right atomic orbitals|
+          |`left`|left AOs and MOs|
+          |`right`|MOs and right AOs|
 
 ---
 
@@ -59,21 +78,21 @@
     ```latex
     \degeneratelabel{energy}{deg}{side}{align}{text}
     ```
-    Give all three columns a label (left AOs, MOs, right AOs). `offset` (number) specifies the additional vertical offset from the diagram. As a default, just set it to `0`.
+    Draws a label for a group of degenerated orbitals. This is an alternate macro if the label is not specified in `\degenerate`. Furthermore, the label is intended to be describing all degenerated orbitals of concern. Here, you can specify the text position, very helpful if you want the label next to the degenerated orbitals (see param `#4`).
     | Parameter | Describtion                                                   | Example               |
     |-----------|---------------------------------------------------------------|-----------------------|
     | `#1`      | **Y-Level Array** (Energy) of the orbital | `1.0`           |
     | `#2`      | **Degeneration** of the orbital |`3`|
     | `#3`      | **Placement** (column) of the external label, in the diagram | `left` (left AO),`middle` (MO) or `right` (right AO)    |
     | `#4`      | **Text Position**           | `left`, `right`, `bottom` or `top`|
-    | `#5`      | **Label text**                             |`$a_{1g}$`,`$t_{2g}$` ($a_{1g}$,$t_{2g}$)|
+    | `#5`      | **Label text**                             |`$a_{1g}$`,`$t_{2g}$` ($a_{1g}$, $t_{2g}$)|
 
     ---
 
     ```latex
     \addenergyscale{offset}
     ```
-    Add an energy scale. `offset` (number) specifies the additional horizontal offset from the diagram. As a default, just set it to `0`.
+    Adds an energy scale. `offset` (number) specifies the additional horizontal offset from the diagram. As a default, just set it to `0`.
 
     > This macro has to be executed after each orbital is drawn. Otherwise the scale's size and position will be calculated incorrect.
 
@@ -82,7 +101,7 @@
     ```latex
     \addlabel{label1, label2, label3}{offset}
     ```
-    Give all three columns a label (left AOs, MOs, right AOs). `offset` (number) specifies the additional vertical offset from the diagram. As a default, just set it to `0`.
+    Gives all three columns a label (left AOs, MOs, right AOs). `offset` (number) specifies the additional vertical offset from the diagram. As a default, just set it to `0`.
 
     > This macro has to be executed after each orbital is drawn. Otherwise the vertical position will be calculated incorrect.
 
@@ -91,10 +110,10 @@
     ```latex
     \showenergydifference{leftenergy, rightenergy}{side}{offset}{text}
     ```
-    Give all three columns a label (left AOs, MOs, right AOs). `offset` (number) specifies the additional vertical offset from the diagram. As a default, just set it to `0`.
-    * | Parameter | Describtion                                                   | Example               |
-      |-----------|---------------------------------------------------------------|-----------------------|
-      | `#1`      | **Y-Level Array** (Energy) of the **left** & **right** orbital (Format: `leftenergy, rightenergy`) | `-2.5, 3.0`           |
-      | `#2`      | **Placement** of the connection line                          | `left`, `middle` or `right`     |
-      | `#3`      | **Horizontal offset**, moves the arrow along x-axis           | `0`                   |
-      | `#4`      | **Label** of the **left** orbital                             |`bonding energy`, `$\Delta_O$` ($\Delta_O$)|
+    Draws a double-sided red arrow pointing out an energy difference. `offset` (number) specifies an additional horizontal offset. As a default, just set it to `0` which will center it.
+    | Parameter | Describtion                                                   | Example               |
+    |-----------|---------------------------------------------------------------|-----------------------|
+    | `#1`      | **Y-Level Array** (Energy) of the **left** & **right** orbital (Format: `leftenergy, rightenergy`) | `-2.5, 3.0`           |
+    | `#2`      | **Placement** of the connection line                          | `left`, `middle` or `right`     |
+    | `#3`      | **Horizontal offset**, moves the arrow along x-axis           | `0`                   |
+    | `#4`      | **Label** of the **left** orbital                             |`bonding energy`, `$\Delta_O$` ($\Delta_O$)|
